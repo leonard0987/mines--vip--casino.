@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MINES GLOBAL - VIP Casino</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💎</text></svg>">
+<style>
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;background:radial-gradient(circle at top,#131c31,#090d16);color:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:10px;margin:0}
+.box{background:#151f32;border:1px solid #263552;padding:18px;border-radius:14px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,0.5)}
+.main-wrap{width:100%;max-width:780px;display:flex;flex-direction:column;gap:12px}
+.header{display:flex;justify-content:space-between;align-items:center;background:#151f32;border:1px solid #263552;padding:12px 18px;border-radius:14px;box-shadow:0 4px 15px rgba(0,0,0,0.3)}
+.game-layout{display:flex;gap:12px;align-items:stretch}
+.sidebar{flex:1;background:#151f32;border:1px solid #263552;padding:16px;border-radius:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.board-wrap{flex:1.2;background:#151f32;border:1px solid #263552;padding:16px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+input,select{padding:10px;border-radius:8px;border:1px solid #33466b;background:#0c1322;color:#fff;font-size:14px;width:100%;outline:none}
+input:focus{border-color:#f59e0b}
+button{padding:11px;border-radius:8px;border:none;font-size:14px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:bold;cursor:pointer;transition:0.15s;box-shadow:0 3px 10px rgba(16,185,129,0.3)}
+button:hover{filter:brightness(1.1)}
+.btn-sec{background:#24334d;color:#e2e8f0;box-shadow:none}.btn-warn{background:linear-gradient(135deg,#f59e0b,#d97706);color:#090d16;box-shadow:0 3px 10px rgba(245,158,11,0.3)}
+.stats{display:flex;justify-content:space-between;background:#0c1322;border:1px solid #263552;padding:10px;border-radius:8px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%;max-width:340px}
+.tile{aspect-ratio:1;background:linear-gradient(145deg,#1e2c46,#172236);border:1px solid #2c3f63;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;box-shadow:0 4px 0 #0c1322;user-select:none;transition:0.15s}
+.tile:hover{background:#273959;border-color:#f59e0b;transform:translateY(-2px)}
+.tile.safe{background:linear-gradient(135deg,#10b981,#047857);border-color:#34d399;box-shadow:0 4px 0 #064e3b}
+.tile.bomb{background:linear-gradient(135deg,#ef4444,#b91c1c);border-color:#f87171;box-shadow:0 4px 0 #7f1d1d}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(5,8,15,0.88);justify-content:center;align-items:center;z-index:100;padding:15px}
+@media(max-width:650px){.game-layout{flex-direction:column}.grid{max-width:310px}}
+</style>
+</head>
+<body>
+
+<div id="authBox" class="box">
+  <h2 style="text-align:center;color:#f59e0b;margin:0;letter-spacing:1px">💎 MINES VIP</h2>
+  <input type="text" id="userInp" placeholder="Enter Username">
+  <input type="password" id="passInp" placeholder="Enter Password">
+  <select id="regCurr">
+    <option value="TZS">🇹🇿 Tanzania Shilling (TZS)</option>
+    <option value="USD">🇺🇸 US Dollar (USD $)</option>
+    <option value="KES">🇰🇪 Kenyan Shilling (KES)</option>
+    <option value="UGX">🇺🇬 Ugandan Shilling (UGX)</option>
+    <option value="NGN">🇳🇬 Nigerian Naira (NGN)</option>
+    <option value="EUR">🇪🇺 Euro (EUR €)</option>
+  </select>
+  <button type="button" onclick="auth('login')">LOGIN</button>
+  <button type="button" class="btn-sec" onclick="auth('register')">CREATE NEW ACCOUNT</button>
+</div>
+
+<div id="gameBox" class="main-wrap" style="display:none">
+  <div class="header">
+    <div>
+      <span style="font-size:12px;color:#94a3b8">VIP Player: <strong id="uName" style="color:#fff"></strong></span>
+      <div style="font-size:19px;font-weight:bold;color:#f59e0b"><span id="bal">0.00</span> <span id="currLabel">USD</span></div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center">
+      <button type="button" onclick="openWallet('DEPOSIT')" style="padding:8px 12px;font-size:12px">+ DEPOSIT</button>
+      <button type="button" onclick="openWallet('WITHDRAW')" class="btn-warn" style="padding:8px 12px;font-size:12px">- WITHDRAW</button>
+      <select id="currSwitch" onchange="changeCurrency()" style="padding:7px;font-size:12px;width:auto">
+        <option value="TZS">TZS</option><option value="USD">USD</option><option value="KES">KES</option><option value="UGX">UGX</option><option value="NGN">NGN</option><option value="EUR">EUR</option>
+      </select>
+      <button type="button" onclick="toggleSound()" id="sndBtn" class="btn-sec" style="padding:8px 10px;font-size:12px">🔊</button>
+      <button type="button" onclick="out()" class="btn-sec" style="padding:8px 10px;font-size:12px">Exit</button>
+    </div>
+  </div>
+
+  <div class="game-layout">
+    <div class="sidebar">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <label style="font-size:12px;color:#94a3b8">Bet Amount:</label>
+        <input type="number" id="bet" value="1000" min="1">
+        <label style="font-size:12px;color:#94a3b8">Mines (1 - 24):</label>
+        <input type="number" id="mines" value="3" min="1" max="24">
+        <div class="stats">
+          <span>Multiplier: <strong id="mult" style="color:#f59e0b">1.00x</strong></span>
+          <span>Gems: <strong id="gems" style="color:#10b981">0</strong></span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button type="button" id="startBtn" onclick="start()" style="padding:14px;font-size:15px">BET (START GAME)</button>
+        <button type="button" id="cashBtn" onclick="cash()" class="btn-warn" style="display:none;padding:14px;font-size:15px">CASHOUT: <span id="win">0.00</span> <span id="winCurr"></span></button>
+      </div>
+    </div>
+
+    <div class="board-wrap">
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+</div>
+
+<div id="walletModal" class="modal">
+  <div class="box" style="max-width:350px">
+    <h3 id="modalTitle" style="margin:0;color:#f59e0b">DEPOSIT MONEY</h3>
+    <select id="payMethod">
+      <option value="Vodacom M-Pesa">Vodacom M-Pesa</option>
+      <option value="Mixx by Yas / Tigo Pesa">Mixx by Yas / Tigo Pesa</option>
+      <option value="Airtel Money">Airtel Money</option>
+      <option value="Halopesa">Halopesa</option>
+      <option value="MTN Mobile Money">MTN Mobile Money</option>
+      <option value="Visa / Mastercard">Visa / Mastercard</option>
+      <option value="USDT Crypto">USDT Crypto</option>
+    </select>
+    <input type="text" id="payPhone" placeholder="Phone Number or Account">
+    <input type="number" id="payAmount" placeholder="Enter Amount">
+    <button type="button" onclick="submitWallet()">CONFIRM TRANSACTION</button>
+    <button type="button" class="btn-sec" onclick="closeWallet()">CANCEL</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

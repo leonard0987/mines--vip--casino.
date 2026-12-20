@@ -1,0 +1,70 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel - Mines Global</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #121212; color: white; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        .card { background: #1e1e1e; padding: 20px; border-radius: 10px; width: 100%; max-width: 550px; margin-bottom: 15px; box-sizing: border-box; }
+        input, button { padding: 10px; margin-top: 8px; width: 100%; box-sizing: border-box; border-radius: 6px; border: none; }
+        input { background: #2c2c2c; color: white; }
+        button { background: #00e701; color: #000; cursor: pointer; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+        th, td { text-align: left; padding: 8px; border-bottom: 1px solid #333; }
+    </style>
+</head>
+<body>
+    <h2>Admin Dashboard - Mines Global</h2>
+    <div class="card">
+        <h3>House Profit (Base USD)</h3>
+        <h1 style="color: #00e701; margin: 5px 0;">$<span id="profit">0.00</span></h1>
+        <p>Current RTP: <strong id="currentEdge">95%</strong></p>
+        <input type="number" id="newEdge" step="0.01" min="0.50" max="0.99" value="0.95">
+        <button onclick="updateEdge()">Save RTP Settings</button>
+    </div>
+
+    <div class="card">
+        <h3>Recent Deposits & Withdrawals</h3>
+        <table>
+            <thead><tr><th>Type</th><th>User</th><th>Amount</th><th>Network</th><th>Phone/Acc</th></tr></thead>
+            <tbody id="txTable"></tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h3>Registered Players</h3>
+        <table>
+            <thead><tr><th>Username</th><th>Currency</th><th>Balance (USD Eq.)</th></tr></thead>
+            <tbody id="usersTable"></tbody>
+        </table>
+    </div>
+
+    <script>
+        async function loadStats() {
+            const res = await fetch('/api/admin/stats');
+            const data = await res.json();
+            document.getElementById('profit').innerText = Number(data.totalHouseProfitUSD).toFixed(2);
+            document.getElementById('currentEdge').innerText = (data.houseEdge * 100).toFixed(0) + "%";
+
+            const uBody = document.getElementById('usersTable'); uBody.innerHTML = '';
+            Object.values(data.users).forEach(u => {
+                uBody.innerHTML += `<tr><td>${u.username}</td><td>${u.currency || 'USD'}</td><td style="color:#00e701;">$${Number(u.balanceUSD).toFixed(2)}</td></tr>`;
+            });
+
+            const tBody = document.getElementById('txTable'); tBody.innerHTML = '';
+            (data.transactions || []).forEach(t => {
+                const col = t.type === 'DEPOSIT' ? '#00e701' : '#ffb800';
+                tBody.innerHTML += `<tr><td style="color:${col}; font-weight:bold;">${t.type}</td><td>${t.user}</td><td>${t.amount}</td><td>${t.method}</td><td>${t.phone}</td></tr>`;
+            });
+        }
+        async function updateEdge() {
+            const newEdge = document.getElementById('newEdge').value;
+            const res = await fetch('/api/admin/settings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ newEdge }) });
+            const data = await res.json();
+            if (data.success) { alert("Saved!"); loadStats(); } else alert(data.error);
+        }
+        loadStats();
+    </script>
+</body>
+</html>
