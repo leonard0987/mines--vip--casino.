@@ -6,7 +6,6 @@
 <title>MINES GLOBAL - VIP Gold Casino</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💎</text></svg>">
 <style>
-<style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',Roboto,Arial,sans-serif;background:radial-gradient(circle at top,#1a1608,#09090b);color:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden;padding:6px}
 .box{background:#161512;border:1px solid #d4af37;padding:18px;border-radius:16px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 35px rgba(212,175,55,0.2)}
@@ -14,8 +13,6 @@ input,select{padding:9px;border-radius:8px;border:1px solid #4a3f1d;background:#
 button{padding:9px;border-radius:8px;border:none;font-size:13px;background:linear-gradient(180deg,#ffd700 0%,#d4af37 100%);color:#0a0a0a;font-weight:800;cursor:pointer;transition:0.15s}
 .btn-sec{background:#26231b;color:#f3e5ab;border:1px solid #4a3f1d}
 .btn-warn{background:linear-gradient(180deg,#ffea75 0%,#eab308 100%);color:#000}
-
-/* Compact Single-Screen Frame */
 .main-wrap{width:100%;max-width:390px;max-height:98vh;background:linear-gradient(180deg,#1c1911 0%,#0f0e0a 100%);border:1px solid #594a1e;border-radius:16px;overflow:hidden;box-shadow:0 12px 35px rgba(0,0,0,0.85);display:flex;flex-direction:column;justify-content:space-between}
 .top-bar{display:flex;justify-content:space-between;align-items:center;background:#12100c;padding:7px 12px;border-bottom:1px solid #382e12}
 .brand-title{font-size:16px;font-weight:900;color:#ffd700}
@@ -27,16 +24,12 @@ button{padding:9px;border-radius:8px;border:none;font-size:13px;background:linea
 .mines-picker{display:flex;align-items:center;gap:5px;background:#241f12;border:1px solid #594a1e;padding:3px 10px;border-radius:15px;font-size:12px;font-weight:700;color:#f3e5ab}
 .mines-picker input{width:36px;padding:1px;text-align:center;background:#0d0c0a;border:1px solid #d4af37;color:#ffd700;font-weight:bold;border-radius:5px;font-size:12px}
 .mult-badge{background:linear-gradient(180deg,#ffd700 0%,#c59b27 100%);color:#000;padding:4px 10px;border-radius:15px;font-size:12px;font-weight:900}
-
-/* Compact 5x5 Board */
 .board-wrap{padding:8px 10px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center,#262010 0%,#12100c 100%)}
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%;max-width:275px}
 .tile{aspect-ratio:1;background:linear-gradient(145deg,#2b2414,#1a160c);border:1px solid #594a1e;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 3px 0 #0a0906;user-select:none}
 .tile:empty::after{content:"";width:9px;height:9px;border-radius:50%;background:#4a3d1a}
 .tile.safe{background:linear-gradient(135deg,#ffd700,#b8860b);border-color:#fff3b0;color:#000}
 .tile.bomb{background:linear-gradient(135deg,#ef4444,#991b1b);border-color:#fca5a5}
-
-/* Compact Bottom Controls */
 .bottom-panel{background:#14120d;padding:8px 12px 10px;border-top:1px solid #382e12;display:flex;flex-direction:column;gap:6px}
 .quick-bets{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
 .chip-btn{background:#241f12;color:#ffd700;border:1px solid #594a1e;padding:5px 2px;font-size:11px;font-weight:800;border-radius:6px}
@@ -50,7 +43,10 @@ button{padding:9px;border-radius:8px;border:none;font-size:13px;background:linea
 .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.88);justify-content:center;align-items:center;z-index:100;padding:15px}
 #goldToast{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:linear-gradient(145deg,#241e0e,#120f07);border:2px solid #ffd700;padding:16px 24px;border-radius:16px;text-align:center;z-index:999;box-shadow:0 0 35px rgba(255,215,0,0.6)}
 </style>
+</head>
+<body>
 
+<div id="authBox" class="box">
   <h2 style="text-align:center;color:#ffd700;margin:0;letter-spacing:1px">💎 MINES GOLD VIP</h2>
   <input type="text" id="userInp" placeholder="Enter Username">
   <input type="password" id="passInp" placeholder="Enter Password">
@@ -74,7 +70,7 @@ button{padding:9px;border-radius:8px;border:none;font-size:13px;background:linea
 
   <div class="wallet-bar">
     <span style="font-size:11px;color:#d4af37">VIP: <strong id="uName" style="color:#fff"></strong></span>
-    <div style="display:flex;gap:5px;align-items:center">
+    <div style="display:flex;gap:4px;align-items:center">
       <button type="button" onclick="openWallet('DEPOSIT')">+ DEPOSIT</button>
       <button type="button" onclick="openWallet('WITHDRAW')" class="btn-sec">- WITHDRAW</button>
       <select id="currSwitch" onchange="changeCurrency()">
@@ -122,7 +118,7 @@ button{padding:9px;border-radius:8px;border:none;font-size:13px;background:linea
 </div>
 
 <div id="walletModal" class="modal">
-  <div class="box" style="max-width:350px">
+  <div class="box" style="max-width:340px">
     <h3 id="modalTitle" style="margin:0;color:#ffd700">DEPOSIT MONEY</h3>
     <select id="payMethod">
       <option value="Vodacom M-Pesa">Vodacom M-Pesa</option>
@@ -142,7 +138,7 @@ button{padding:9px;border-radius:8px;border:none;font-size:13px;background:linea
 
 <div id="goldToast">
   <div id="toastTitle" style="font-size:18px;font-weight:900;color:#ffd700;margin-bottom:6px">🏆 YOU WON!</div>
-  <div id="toastMsg" style="font-size:16px;font-weight:700;color:#fff"></div>
+  <div id="toastMsg" style="font-size:15px;font-weight:700;color:#fff"></div>
 </div>
 
 <script>
