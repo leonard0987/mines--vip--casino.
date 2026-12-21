@@ -133,3 +133,46 @@ button:active{transform:translateY(1px)}
       <option value="MTN Mobile Money">MTN Mobile Money</option>
       <option value="Visa / Mastercard">Visa / Mastercard</option>
       <option value="USDT Crypto">USDT Crypto</option>
+    </select>
+    <input type="text" id="payPhone" placeholder="Phone Number or Account">
+    <input type="number" id="payAmount" placeholder="Enter Amount">
+    <button type="button" onclick="submitWallet()">CONFIRM TRANSACTION</button>
+    <button type="button" class="btn-sec" onclick="closeWallet()">CANCEL</button>
+  </div>
+</div>
+
+<div id="goldToast">
+  <div id="toastTitle" style="font-size:18px;font-weight:900;color:#ffd700;margin-bottom:6px">🏆 YOU WON!</div>
+  <div id="toastMsg" style="font-size:16px;font-weight:700;color:#fff"></div>
+</div>
+
+<script>
+function setBet(val) {
+  document.getElementById('bet').value = val;
+}
+function adjustBet(delta) {
+  const inp = document.getElementById('bet');
+  let val = parseFloat(inp.value) || 0;
+  val = Math.max(50, val + delta);
+  inp.value = val;
+}
+window.alert = function(msg) {
+  const toast = document.getElementById('goldToast');
+  const title = document.getElementById('toastTitle');
+  const body = document.getElementById('toastMsg');
+  const text = String(msg);
+  if (text.toLowerCase().includes('won')) {
+    title.textContent = '🎉 CONGRATULATIONS!';
+    title.style.color = '#ffd700';
+  } else {
+    title.textContent = '⚠️ NOTICE';
+    title.style.color = '#f87171';
+  }
+  body.textContent = text;
+  toast.style.display = 'block';
+  setTimeout(() => { toast.style.display = 'none'; }, 2400);
+};
+</script>
+<script src="app.js"></script>
+</body>
+</html>
